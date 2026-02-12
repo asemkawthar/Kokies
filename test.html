@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>to my Kokies🍪</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="./images/WhatsApp Image 2026-02-12 at 8.12.36 AM.jpeg" type="x-icon">
+<style>
+body{
+  margin:0;
+  font-family:'Cairo',sans-serif;
+  background: linear-gradient(120deg,#ffdde1,#ee9ca7,#fbc2eb);
+  background-size: 300% 300%;
+  animation: bg 8s infinite alternate;
+  text-align:center;
+  direction:rtl;
+  overflow-x:hidden;
+}
+
+@keyframes bg{
+  from{background-position:left;}
+  to{background-position:right;}
+}
+
+.container{
+  background:white;
+  width:90%;
+  max-width:420px;
+  margin:40px auto;
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 0 15px rgba(0,0,0,.2);
+  position:relative;
+  z-index:2;
+}
+
+h2{color:#c2185b;}
+
+input{
+  width:80%;
+  padding:10px;
+  font-size:16px;
+  border:1px solid #ccc;
+  border-radius:10px;
+}
+
+button{
+  margin:8px;
+  padding:10px 18px;
+  border:none;
+  border-radius:15px;
+  background:#e91e63;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover{transform:scale(1.05);}
+
+.hidden{display:none;}
+.msg{color:#d32f2f; font-weight:bold;}
+
+.longtext{
+  text-align:justify;
+  line-height:1.7;
+  color:#4a148c;
+}
+
+/* قلوب متحركة */
+.heart{
+  position:fixed;
+  bottom:-50px;
+  font-size:25px;
+  animation: float 6s linear infinite;
+  z-index:1;
+}
+
+@keyframes float{
+  0%{transform:translateY(0) scale(1); opacity:1;}
+  100%{transform:translateY(-120vh) scale(1.5); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<div class="container" id="screen1">
+  <h2>اكتبي اسمك الاول (بالعربي)</h2>
+  <input id="nameInput" placeholder="اسمك">
+  <br><br>
+  <button onclick="checkName()">دخلني</button>
+  <p id="nameMsg" class="msg"></p>
+</div>
+
+<div class="container hidden" id="q1">
+  <h2 id="t1"></h2>
+  <button onclick="q1(true)">Yes</button>
+  <button onclick="q1(false)">No</button>
+  <p id="m1" class="msg"></p>
+</div>
+
+<div class="container hidden" id="q2">
+  <h2 id="t2"></h2>
+  <button onclick="q2(true)">Yes</button>
+  <button onclick="q2(false)">No</button>
+  <p id="m2" class="msg"></p>
+</div>
+
+<div class="container hidden" id="q3">
+  <h2 id="t3"></h2>
+  <button onclick="q3(false)">Yes</button>
+  <button onclick="q3(true)">No</button>
+  <p id="m3" class="msg"></p>
+</div>
+
+<div class="container hidden" id="q4">
+  <h2 id="t4"></h2>
+  <button onclick="finish(true)">Yes</button>
+  <button onclick="finish(false)">No</button>
+</div>
+
+<div class="container hidden" id="end">
+  <h2>رسالة لـ <span id="nameEnd"></span> 💗</h2>
+  <p class="longtext" id="typedText"></p>
+</div>
+
+<script>
+let noCount1 = 0;
+let noCount2 = 0;
+let noCount3 = 0;   // ✅ عداد جديد للسؤال الثالث
+let userName = "";
+
+// قلوب عشوائية بالخلفية
+setInterval(()=>{
+  let h = document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💗";
+  h.style.left = Math.random()*100+"vw";
+  h.style.fontSize = (20+Math.random()*20)+"px";
+  document.getElementById("hearts").appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},500);
+
+function checkName(){
+  let n = document.getElementById("nameInput").value.trim();
+  let msg = document.getElementById("nameMsg");
+
+  if(n==="كوثر" || n==="كوكيز" || n==="كوسر"){
+    userName = n;
+    document.getElementById("screen1").classList.add("hidden");
+    document.getElementById("q1").classList.remove("hidden");
+
+    document.getElementById("t1").innerText =
+     userName+"… would you be my valentine؟ 💕";
+  }else{
+    msg.innerText = "مش أنتِ المطلوبة جرّبي مرة ثانية او اطلعي من الموقع كله.";
+  }
+}
+
+function q1(correct){
+  if(correct){
+    document.getElementById("q1").classList.add("hidden");
+    document.getElementById("q2").classList.remove("hidden");
+    document.getElementById("t2").innerText =
+      userName+"… هل أنا أحسن شخص عرفتيه بحياتك؟";
+  }else{
+    noCount1++;
+    document.getElementById("m1").innerText =
+      noCount1===1 ? "له له له… مش هاظ الجواب اللي بدي اياه ارجعي جاوبي!" :
+                     "لا تعصبيني 😠 حكيت مش هاظ الجواب! جاوبي صح عشان نروح للي بعده";
+  }
+}
+
+function q2(correct){
+  if(correct){
+    document.getElementById("q2").classList.add("hidden");
+    document.getElementById("q3").classList.remove("hidden");
+    document.getElementById("t3").innerText =
+      userName+"… هل زعلانة مني؟";
+  }else{
+    noCount2++;
+    document.getElementById("m2").innerText =
+      noCount2===1 ? "بتحكي لأ للسلطان!!!!!!!!!!!" :
+                     "لا تعصبينيييييييييي😠😠";
+  }
+}
+
+// ✅ تم تعديل السؤال الثالث فقط
+function q3(correct){
+  if(correct){   // اختارت No (مش زعلانة)
+    document.getElementById("q3").classList.add("hidden");
+    document.getElementById("q4").classList.remove("hidden");
+    document.getElementById("t4").innerText =
+      userName+"… عادي احكي اخر كلام(هيك هيك رح احكيه اختاري اي اشي)؟";
+  }else{   // اختارت Yes (زعلانة)
+    noCount3++;
+    document.getElementById("m3").innerText =
+      noCount3===1 ? "ليش زعلانة مني 😔؟ جربي جاوبي صح..." :
+      noCount3===2 ? "طيب خلص سامحيني بس اختاري مش زعلانة " :
+                     "لا تعصبيني 😠 جاوبي صح عشان نكمل!";
+  }
+}
+
+function finish(){
+  document.getElementById("q4").classList.add("hidden");
+  document.getElementById("end").classList.remove("hidden");
+  document.getElementById("nameEnd").innerText = userName;
+
+  let text = " بصراحة نعسان مش عارف اعبر مزبوط المهم بعرف اني زعلتك وانا اسف على هالاشي كان من ورا كثير اشياء صارت وما كان لازم تصير بس ان شاء الله تكون خير، بتضلك ذكرى حلوة حتى بعد ما اتخطاكي مش هنسى الايام الحلوة وكيف كنتي مهرب الي واكثر حد بحب احكي معه ان شاء الله الله يبعتلك الشخص اللي بستاهلك وتأكدي انك مميزة بكثير اشياء ضلك دايما عارفة قيمة حالك ولا تعطي مشاعر لاي واحد الا لما تخطبي يعني اشي رسمي، واذا ان شاء الله عخير بالمستقبل ضلينا عايشين هبعتلك بأسمي ومن حسابي ما هبعت من حسابات فيك ووقتها ان شاء الله بشوفك بأحسن حال وبتكوني حققتي كل اللي ببالك، بعرف صار بيننا مشاكل كثير وزعل كثير بس لهسا كل ما اتذكرك او اجيب سيرتك ما بجيبها الا بكل خير انتي العلاقة الوحيدة اللي انتهت بس تركت اثر كبير ممنون عليه وكثير ممنون للعشرة والاوقات الحلوة اللي قضيتها معك ومديون الك لانك انتي كنتي الحافز الاول وان شاء الله يجي اليوم اللي اسدلك فيه هاظ الدين وبتمنى اذا تذكرتيني تتذكريني بالخير، بعرف كلامي مخربط بس الساعة 9 الصبح ومش نايم من مبارح واجت فكرة الموقع من ساعتين بس كله هيك اجا سريع فسامحينا عالاغلاط اذا شفتي هاي الرسالة اعملي بس لايك عالمسج لا تردي بس عشان اعرف انك قرأتيها"
+
+  let i=0;
+  let el = document.getElementById("typedText");
+  let timer = setInterval(()=>{
+    if(i>=text.length){clearInterval(timer); return;}
+    el.innerHTML += text[i];
+    i++;
+  },40);
+}
+
+</script>
+<video src="./vids/WhatsApp Video 2026-02-12 at 9.01.50 AM.mp4" controls loop title="ما بعرف" type="video/mp4" width="400"></video>
+</body>
+</html>
